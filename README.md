@@ -1,3 +1,29 @@
+Windows 11 26H2 (experimental, x64)
+-----------------------------------
+
+Select **11_26H2** in the version menu, or run `MediaCreationTool.bat 11_26H2` from Command Prompt.
+Start with **MCT Defaults** to create media without the wrapper's setup modifications.
+For a German ISO with the existing assisted preset, use `MediaCreationTool.bat 11_26H2 de-DE iso`.
+The default stays at **11_25H2**, including for existing unversioned `auto` commands.
+
+**Auto Upgrade** starts an in-place upgrade. Back up your files first and test on a spare machine.
+Unsupported devices may fail to boot or receive updates. The wrapper does not add ARM64 support.
+If setup fails during Dynamic Update with `0x80070057 - 0x20003`, see
+[the original field report](https://github.com/AveYo/MediaCreationTool.bat/issues/463) and the existing
+`no_update` option below. Apply Windows updates after installation.
+
+### 26H2 sources and verification
+
+This option uses build **26300.9457**, not a rolling download of the latest cumulative update.
+Credit to [imperia777](https://github.com/imperia777/MediaCreationTool.bat/tree/aeb2f7ffba2f3ac0121d609c00733b58b407c410)
+for capturing the [MCT catalog](https://github.com/imperia777/MediaCreationTool.bat/blob/aeb2f7ffba2f3ac0121d609c00733b58b407c410/products_11_26H2.xml)
+and identifying the [Microsoft executable](https://download.microsoft.com/download/0a8b07d9-a3bf-47b9-b71b-8e13354cec88/MediaCreationTool.exe).
+The XML is a community snapshot. Its SHA-256 pin verifies the exact snapshot, not its origin.
+Windows PowerShell 5.1 downloads both files over HTTPS and checks both SHA-256 hashes and the Microsoft
+Authenticode signature before running MCT. A failed check stops the operation.
+The pinned executable is version `10.0.26100.7019`. Its version differs from the media build.
+The media URLs and SHA-256 values come from the catalog. For current Microsoft media, see [Download Windows 11](https://www.microsoft.com/software-download/windows11).
+
 Automatic upgrade to Windows 11 on unsupported hardware
 -------------------------------------------------------
 
